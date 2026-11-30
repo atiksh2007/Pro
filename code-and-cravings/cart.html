@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart &amp; Checkout – Code &amp; Cravings</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (min-width: 820px) {
+      .cart-layout {
+        grid-template-columns: 1.35fr 0.65fr;
+      }
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.55rem;
+      font-size: 0.95rem;
+    }
+    .summary-total {
+      border-top: 2px solid var(--border-light);
+      padding-top: 0.75rem;
+      margin-top: 0.5rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-sage-dark);
+    }
+    .token-box {
+      background: var(--primary-sage-light);
+      border: 2px dashed var(--primary-sage);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: center;
+      margin: 1rem 0;
+    }
+    .token-num {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--primary-sage-dark);
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" id="app-navbar" aria-label="Student Navigation"></nav>
+  </header>
+
+  <main class="container">
+    <h1 style="margin-bottom:1rem;">Your Canteen Cart</h1>
+
+    <!-- Cart & Summary View -->
+    <section id="cart-view" class="cart-layout" aria-label="Shopping Cart">
+      <div class="card" id="cart-items-container"></div>
+
+      <div class="card" id="cart-summary-card">
+        <h2 style="margin-bottom:1rem;">Bill Summary</h2>
+        <div class="summary-row">
+          <span>Item Subtotal</span>
+          <span id="bill-subtotal">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Canteen GST (5%)</span>
+          <span id="bill-tax">₹0</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Grand Total</span>
+          <span id="bill-total">₹0</span>
+        </div>
+
+        <form id="checkout-form" style="margin-top:1.25rem;">
+          <div class="form-group">
+            <label>Payment Method (Demo)</label>
+            <label style="font-weight:400; display:flex; align-items:center; gap:0.5rem; margin-bottom:0.35rem;">
+              <input type="radio" name="payment" value="Pay at Counter" checked />
+              💵 Pay at Counter
+            </label>
+            <label style="font-weight:400; display:flex; align-items:center; gap:0.5rem;">
+              <input type="radio" name="payment" value="UPI (Demo)" />
+              📱 UPI (Demo — canteen@suas)
+            </label>
+          </div>
+          <div class="form-group">
+            <label for="order-note">Special Instructions (Optional)</label>
+            <input type="text" id="order-note" class="form-control" placeholder="e.g. Less spicy, extra chutney" />
+          </div>
+          <button type="submit" class="btn btn-primary" id="place-order-btn" style="width:100%;">
+            Place Order &amp; Get Token
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Order Confirmation View (hidden until order is placed) -->
+    <section id="confirmation-view" class="card" style="display:none; max-width:640px; margin:0 auto;" aria-live="polite">
+      <div style="text-align:center;">
+        <div style="font-size:2.8rem;">✅</div>
+        <h1>Order Confirmed!</h1>
+        <p style="color:var(--text-muted);">Show this token number at the SUAS canteen counter when your order is ready.</p>
+      </div>
+
+      <div class="token-box">
+        <div style="font-size:0.85rem; text-transform:uppercase; font-weight:600; color:var(--text-muted);">Your Token Number</div>
+        <div class="token-num" id="conf-token">T-101</div>
+        <div style="font-size:0.88rem; margin-top:0.25rem;">Order ID: <strong id="conf-order-id"></strong></div>
+      </div>
+
+      <div id="conf-details" style="font-size:0.92rem; margin-bottom:1.25rem;"></div>
+
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; justify-content:center;">
+        <a href="orders.html" class="btn btn-primary">Track Live Order →</a>
+        <a href="menu.html" class="btn btn-outline">Order More Food</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-tagline">Good Food. Smart Ordering. Happy Students!</p>
+    <p>&copy; 2026 Code &amp; Cravings | SUAS Indore</p>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

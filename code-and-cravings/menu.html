@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu – Code &amp; Cravings</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .menu-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .menu-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .pill-btn {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--card-bg);
+      color: var(--text-brown);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--primary-sage);
+      color: #fff;
+      border-color: var(--primary-sage);
+    }
+    .search-veg-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      width: 100%;
+    }
+    @media (min-width: 720px) {
+      .search-veg-wrap {
+        width: auto;
+      }
+    }
+    .menu-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .menu-emoji {
+      font-size: 2.3rem;
+      line-height: 1;
+    }
+    .menu-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-sage-dark);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" id="app-navbar" aria-label="Student Navigation"></nav>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="menu-heading">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+        <div>
+          <h1 id="menu-heading">Canteen Menu</h1>
+          <p style="color:var(--text-muted); font-size:0.92rem;">Freshly prepared at SUAS Indore Canteen</p>
+        </div>
+        <a href="cart.html" class="btn btn-primary">View Cart &amp; Checkout →</a>
+      </div>
+
+      <!-- Controls: Daily/Weekly Tabs, Category Pills, Search, Veg Toggle -->
+      <div class="card menu-controls">
+        <div class="menu-tabs" role="tablist" aria-label="Menu schedule">
+          <button type="button" class="btn btn-primary btn-sm" id="tab-daily" role="tab" aria-selected="true">Today's Daily Menu</button>
+          <button type="button" class="btn btn-outline btn-sm" id="tab-weekly" role="tab" aria-selected="false">Weekly Specials</button>
+        </div>
+
+        <div class="filter-row">
+          <div class="category-pills" id="category-pills" role="group" aria-label="Category filter"></div>
+
+          <div class="search-veg-wrap">
+            <label for="menu-search" class="sr-only">Search menu</label>
+            <input type="search" id="menu-search" class="form-control" style="min-width:210px; flex:1;" placeholder="Search poha, chai, thali..." />
+            <label style="display:flex; align-items:center; gap:0.4rem; font-size:0.88rem; cursor:pointer; white-space:nowrap;">
+              <input type="checkbox" id="veg-only-toggle" />
+              🌱 Veg Only
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Cards Grid -->
+      <div class="grid-3" id="menu-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-tagline">Good Food. Smart Ordering. Happy Students!</p>
+    <p>&copy; 2026 Code &amp; Cravings | SUAS Indore</p>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

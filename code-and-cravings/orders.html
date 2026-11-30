@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders &amp; Tracking – Code &amp; Cravings</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4rem;
+      margin: 1rem 0;
+    }
+    .step {
+      text-align: center;
+      padding: 0.5rem 0.25rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .step.done {
+      background: var(--primary-sage-light);
+      border-color: var(--primary-sage);
+      color: var(--primary-sage-dark);
+      font-weight: 600;
+    }
+    .step.current {
+      background: var(--primary-sage);
+      border-color: var(--primary-sage-dark);
+      color: #fff;
+      font-weight: 700;
+    }
+    .order-card {
+      margin-bottom: 1rem;
+    }
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.6rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" id="app-navbar" aria-label="Student Navigation"></nav>
+  </header>
+
+  <main class="container">
+    <h1 style="margin-bottom:0.25rem;">Live Order Tracking</h1>
+    <p style="color:var(--text-muted); margin-bottom:1.25rem; font-size:0.92rem;">
+      Status updates from the canteen kitchen appear here automatically.
+    </p>
+
+    <section aria-labelledby="active-orders-heading" style="margin-bottom:2rem;">
+      <h2 id="active-orders-heading" style="margin-bottom:0.75rem;">Active Orders</h2>
+      <div id="active-orders-list" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="history-orders-heading">
+      <h2 id="history-orders-heading" style="margin-bottom:0.75rem;">Order History</h2>
+      <div id="history-orders-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-tagline">Good Food. Smart Ordering. Happy Students!</p>
+    <p>&copy; 2026 Code &amp; Cravings | SUAS Indore</p>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code &amp; Cravings – Canteen Food Application</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    @media (min-width: 820px) {
+      .hero {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--primary-sage-light);
+      color: var(--primary-sage-dark);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      font-family: var(--font-script);
+      font-size: 2.9rem;
+      color: var(--primary-sage-dark);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    .hero p.lead {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .auth-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--border-light);
+      margin-bottom: 1.25rem;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 0.65rem;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+    .auth-tab.active {
+      color: var(--primary-sage-dark);
+      border-bottom-color: var(--primary-sage);
+    }
+    .demo-box {
+      margin-top: 1rem;
+      padding: 0.85rem;
+      background: var(--bg-cream);
+      border: 1px dashed var(--primary-sage);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+    }
+    .demo-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+    .about-section {
+      margin-top: 2rem;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .team-card {
+      text-align: center;
+      padding: 1rem;
+      background: var(--bg-cream);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+    }
+  </style>
+</head>
+<body>
+  <!-- Semantic Header -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.svg" alt="Code and Cravings bowl and leaf logo" />
+        <span class="brand-title">Code &amp; Cravings</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#auth-card">Login / Register</a></li>
+        <li><a href="#about">About Team</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero + Auth Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div>
+        <span class="hero-badge">🌿 SUAS Indore Campus Canteen</span>
+        <h1 id="hero-heading">Code &amp; Cravings</h1>
+        <p class="lead">
+          Skip the long canteen queue! Browse today's fresh menu, order between lectures,
+          track your food live, and share your feedback — all in one place.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>🍽️ Fresh Daily &amp; Weekly Menu</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">
+              Filter by Breakfast, Meals, Snacks, Beverages &amp; Desserts with instant Veg/Non-Veg tags.
+            </p>
+          </div>
+          <div class="card">
+            <h3>⏱️ Live Token Tracking</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">
+              Get your token number immediately and watch your order move from Placed to Ready.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Login / Register Card -->
+      <div class="card" id="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" id="tab-login" role="tab" aria-selected="true">Login</button>
+          <button class="auth-tab" id="tab-register" role="tab" aria-selected="false">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-email">College Email</label>
+            <input type="email" id="login-email" class="form-control" placeholder="e.g. student@suas.ac.in" required />
+            <div class="error-msg" id="login-email-err"></div>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-control" placeholder="Enter password" required />
+            <div class="error-msg" id="login-pass-err"></div>
+          </div>
+          <div class="error-msg" id="login-general-err" style="margin-bottom:0.75rem;"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Login to Canteen</button>
+
+          <div class="demo-box">
+            <strong>Demo Credentials (for quick testing):</strong><br />
+            Student: <code>student@suas.ac.in</code> / <code>student123</code><br />
+            Staff/Admin: <code>admin@suas.ac.in</code> / <code>admin123</code>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="fill-student">Fill Student</button>
+              <button type="button" class="btn btn-outline btn-sm" id="fill-admin">Fill Admin</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" style="display:none;" novalidate>
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" class="form-control" placeholder="e.g. Riya Sharma" required />
+            <div class="error-msg" id="reg-name-err"></div>
+          </div>
+          <div class="form-group">
+            <label for="reg-email">College Email</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="e.g. riya@suas.ac.in" required />
+            <div class="error-msg" id="reg-email-err"></div>
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password (min 6 characters)</label>
+            <input type="password" id="reg-password" class="form-control" placeholder="Create password" required />
+            <div class="error-msg" id="reg-pass-err"></div>
+          </div>
+          <div class="form-group">
+            <label for="reg-role">Account Role</label>
+            <select id="reg-role" class="form-control">
+              <option value="student">Student / Customer</option>
+              <option value="admin">Canteen Staff / Admin</option>
+            </select>
+          </div>
+          <div class="error-msg" id="reg-general-err" style="margin-bottom:0.75rem;"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="card about-section" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Code &amp; Cravings</h2>
+      <p style="color:var(--text-muted); margin-top:0.4rem;">
+        Built as a B.Tech CSIT Web Technology project at <strong>Symbiosis University of Applied Sciences, Indore</strong>.
+        Designed to reduce canteen queues, improve order transparency, and make campus dining smarter.
+      </p>
+      <div class="team-grid">
+        <div class="team-card">
+          <div style="font-size:1.6rem;">👩‍💻</div>
+          <strong>Anushka Gautam</strong>
+          <div style="font-size:0.8rem; color:var(--text-muted);">B.Tech CSIT</div>
+        </div>
+        <div class="team-card">
+          <div style="font-size:1.6rem;">👩‍💻</div>
+          <strong>Alefiya Badshah</strong>
+          <div style="font-size:0.8rem; color:var(--text-muted);">B.Tech CSIT</div>
+        </div>
+        <div class="team-card">
+          <div style="font-size:1.6rem;">👩‍💻</div>
+          <strong>Sanchi Sachan</strong>
+          <div style="font-size:0.8rem; color:var(--text-muted);">B.Tech CSIT</div>
+        </div>
+        <div class="team-card">
+          <div style="font-size:1.6rem;">👩‍💻</div>
+          <strong>Gracy Singh</strong>
+          <div style="font-size:0.8rem; color:var(--text-muted);">B.Tech CSIT</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Semantic Footer -->
+  <footer class="site-footer">
+    <p class="footer-tagline">Good Food. Smart Ordering. Happy Students!</p>
+    <p>&copy; 2026 Code &amp; Cravings | SUAS Indore</p>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

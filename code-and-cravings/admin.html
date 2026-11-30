@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – Code &amp; Cravings</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" id="app-navbar" aria-label="Admin Navigation"></nav>
+  </header>
+
+  <main class="container">
+    <div style="margin-bottom:1rem;">
+      <h1>Canteen Staff Dashboard</h1>
+      <p style="color:var(--text-muted); font-size:0.92rem;">Manage live orders, menu items, categories, feedback, and daily reports.</p>
+    </div>
+
+    <!-- Admin Section Tabs -->
+    <div class="admin-tabs" role="tablist">
+      <button type="button" class="btn btn-primary btn-sm admin-tab-btn" data-target="panel-orders">📦 Order Queue</button>
+      <button type="button" class="btn btn-outline btn-sm admin-tab-btn" data-target="panel-menu">🍽️ Menu &amp; Categories</button>
+      <button type="button" class="btn btn-outline btn-sm admin-tab-btn" data-target="panel-feedback">⭐ Feedback</button>
+      <button type="button" class="btn btn-outline btn-sm admin-tab-btn" data-target="panel-reports">📊 Reports</button>
+    </div>
+
+    <!-- Panel 1: Order Queue -->
+    <section id="panel-orders" class="admin-panel active" aria-label="Order Queue">
+      <div id="admin-orders-list"></div>
+    </section>
+
+    <!-- Panel 2: Menu & Category Management -->
+    <section id="panel-menu" class="admin-panel" aria-label="Menu Management">
+      <div class="grid-2" style="margin-bottom:1.5rem; align-items:start;">
+        <!-- Add / Edit Dish Form -->
+        <div class="card">
+          <h2 id="menu-form-title" style="margin-bottom:1rem;">Add New Menu Item</h2>
+          <form id="admin-menu-form">
+            <input type="hidden" id="edit-item-id" />
+            <div class="form-group">
+              <label for="item-name">Dish Name</label>
+              <input type="text" id="item-name" class="form-control" required placeholder="e.g. Aloo Paratha" />
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="item-category">Category</label>
+                <select id="item-category" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label for="item-price">Price (₹)</label>
+                <input type="number" id="item-price" class="form-control" min="5" required placeholder="40" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="item-prep">Prep Time (mins)</label>
+                <input type="number" id="item-prep" class="form-control" min="1" value="5" required />
+              </div>
+              <div class="form-group">
+                <label for="item-emoji">Emoji Icon</label>
+                <input type="text" id="item-emoji" class="form-control" value="🍽️" maxlength="4" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="item-schedule">Menu Type</label>
+                <select id="item-schedule" class="form-control">
+                  <option value="Daily">Daily Menu</option>
+                  <option value="Monday">Weekly – Monday</option>
+                  <option value="Tuesday">Weekly – Tuesday</option>
+                  <option value="Wednesday">Weekly – Wednesday</option>
+                  <option value="Thursday">Weekly – Thursday</option>
+                  <option value="Friday">Weekly – Friday</option>
+                </select>
+              </div>
+              <div class="form-group" style="display:flex; align-items:center; gap:0.5rem; padding-top:1.8rem;">
+                <input type="checkbox" id="item-veg" checked />
+                <label for="item-veg" style="margin:0;">Vegetarian Dish</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="item-desc">Short Description</label>
+              <input type="text" id="item-desc" class="form-control" required placeholder="Served hot with curd and pickle" />
+            </div>
+            <div style="display:flex; gap:0.5rem;">
+              <button type="submit" class="btn btn-primary" id="save-item-btn">Save Dish</button>
+              <button type="button" class="btn btn-outline" id="cancel-edit-btn" style="display:none;">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Category Manager -->
+        <div class="card">
+          <h2 style="margin-bottom:1rem;">Manage Categories</h2>
+          <form id="category-form" style="display:flex; gap:0.5rem; margin-bottom:1rem;">
+            <label for="new-cat-name" class="sr-only">New category name</label>
+            <input type="text" id="new-cat-name" class="form-control" placeholder="e.g. Combos" required />
+            <button type="submit" class="btn btn-primary btn-sm">Add</button>
+          </form>
+          <ul id="admin-cat-list" style="list-style:none; display:flex; flex-direction:column; gap:0.5rem;"></ul>
+        </div>
+      </div>
+
+      <!-- Menu Table -->
+      <div class="card table-wrap">
+        <h2 style="margin-bottom:0.75rem;">Current Menu Items</h2>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Dish</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Schedule</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-menu-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Panel 3: Feedback Viewer -->
+    <section id="panel-feedback" class="admin-panel" aria-label="Student Feedback">
+      <div class="card">
+        <h2 style="margin-bottom:1rem;">Student Reviews &amp; Ratings</h2>
+        <div id="admin-feedback-list" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+      </div>
+    </section>
+
+    <!-- Panel 4: Reports -->
+    <section id="panel-reports" class="admin-panel" aria-label="Sales Reports">
+      <div class="kpi-grid" id="report-kpis"></div>
+      <div class="card">
+        <h2>Top-Selling Items</h2>
+        <p style="font-size:0.85rem; color:var(--text-muted);">Calculated dynamically from placed orders.</p>
+        <div class="bar-chart" id="top-items-chart"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-tagline">Good Food. Smart Ordering. Happy Students!</p>
+    <p>&copy; 2026 Code &amp; Cravings | SUAS Indore</p>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

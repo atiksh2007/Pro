@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback – Code &amp; Cravings</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .star-group {
+      display: flex;
+      gap: 0.4rem;
+      font-size: 1.8rem;
+    }
+    .star-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #D2C8B8;
+      transition: transform 0.1s ease, color 0.15s ease;
+      padding: 0.1rem;
+    }
+    .star-btn.active {
+      color: #E09F3E;
+    }
+    .star-btn:hover {
+      transform: scale(1.12);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" id="app-navbar" aria-label="Student Navigation"></nav>
+  </header>
+
+  <main class="container">
+    <h1 style="margin-bottom:0.25rem;">Share Your Feedback</h1>
+    <p style="color:var(--text-muted); margin-bottom:1.25rem; font-size:0.92rem;">
+      Rate your completed canteen orders to help us improve food quality and speed.
+    </p>
+
+    <div class="grid-2" style="align-items:start;">
+      <!-- Feedback Form -->
+      <section class="card" aria-labelledby="feedback-form-heading">
+        <h2 id="feedback-form-heading" style="margin-bottom:1rem;">Rate an Order</h2>
+        <form id="feedback-form" novalidate>
+          <div class="form-group">
+            <label for="fb-order">Select Completed Order</label>
+            <select id="fb-order" class="form-control" required></select>
+            <div class="error-msg" id="fb-order-err"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Your Rating</label>
+            <div class="star-group" id="star-group" role="radiogroup" aria-label="Star rating from 1 to 5">
+              <button type="button" class="star-btn" data-val="1" aria-label="1 star">★</button>
+              <button type="button" class="star-btn" data-val="2" aria-label="2 stars">★</button>
+              <button type="button" class="star-btn" data-val="3" aria-label="3 stars">★</button>
+              <button type="button" class="star-btn" data-val="4" aria-label="4 stars">★</button>
+              <button type="button" class="star-btn" data-val="5" aria-label="5 stars">★</button>
+            </div>
+            <div class="error-msg" id="fb-rating-err"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="fb-comment">Comments</label>
+            <textarea id="fb-comment" class="form-control" rows="3" placeholder="How was the taste, portion size, and service?"></textarea>
+            <div class="error-msg" id="fb-comment-err"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="fb-submit-btn">Submit Feedback</button>
+        </form>
+      </section>
+
+      <!-- Past Feedback -->
+      <section class="card" aria-labelledby="my-feedback-heading">
+        <h2 id="my-feedback-heading" style="margin-bottom:1rem;">Your Submitted Reviews</h2>
+        <div id="my-feedback-list" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-tagline">Good Food. Smart Ordering. Happy Students!</p>
+    <p>&copy; 2026 Code &amp; Cravings | SUAS Indore</p>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/feedback.js"></script>
+</body>
+</html>
